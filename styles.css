@@ -1,0 +1,459 @@
+:root {
+    --primary-color: #9370DB;
+    --secondary-color: #DDA0DD;
+    --accent-color: #e91e63;
+    --text-dark: #333;
+    --text-light: #fff;
+    --bg-light: #f7f7f7;
+    --card-bg: #fff;
+    --border-color: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.details-popup p {
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.details-popup p {
+    font-weight: 400;
+}
+
+.detail-label {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+.main-title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.navbar {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-links .active-link {
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.nav-button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-left: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 500;
+}
+
+#cerrar-sesion-btn {
+    background-color: var(--accent-color);
+}
+
+.nav-button:hover {
+    background-color: #7b59c2;
+}
+
+#cerrar-sesion-btn:hover {
+    background-color: #c71585;
+}
+
+#welcome-message {
+    color: var(--text-dark);
+    margin-right: 15px;
+    font-size: 0.95rem;
+}
+
+
+.search-filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.search-input,
+.category-select,
+.filter-button {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.search-input {
+    width: 350px;
+}
+
+.category-select {
+    appearance: none;
+    background-color: var(--card-bg);
+}
+
+.filter-button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    cursor: pointer;
+    border: none;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.filter-button:hover {
+    opacity: 0.9;
+}
+
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.event-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-container {
+    height: 180px;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-title {
+    padding: 15px 15px 5px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.card-details {
+    padding: 0 15px;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.capacity {
+    padding: 5px 15px;
+    margin: 10px 15px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 10px;
+}
+
+.action-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: opacity 0.3s;
+    width: 48%;
+}
+
+.details-button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.secondary-button {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.action-button:hover {
+    opacity: 0.9;
+}
+
+.inscribed-button {
+    background-color: var(--accent-color) !important;
+    color: var(--text-light) !important;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.details-popup {
+    max-width: 500px;
+}
+
+.modal-title {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.modal-access-button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.modal-access-button:hover {
+    background-color: #7b59c2;
+}
+
+.modal-close,
+.modal-close-details {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-close:hover,
+.modal-close:focus,
+.modal-close-details:hover,
+.modal-close-details:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.category-text {
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-top: 10px;
+}
+
+.description-text {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.modal-action-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: opacity 0.3s;
+    width: 48%;
+}
+
+#close-details-btn {
+    background-color: #ccc;
+    color: var(--text-dark);
+}
+
+.secondary-pink-button {
+    background-color: var(--accent-color);
+    color: var(--text-light);
+}
+
+.modal-action-button:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    
+    .container {
+        padding: 0 10px;
+    }
+
+    .main-title {
+        font-size: 1.5rem;
+        margin-top: 15px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 10px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 10px;
+        order: 2;
+    }
+
+    .user-info {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        order: 1;
+        padding-bottom: 5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .nav-links a {
+        padding: 5px 0;
+        font-size: 0.9rem;
+    }
+    
+    .nav-button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .search-filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-input, 
+    .category-select, 
+    .filter-button {
+        width: 100%;
+        margin: 0; 
+    }
+    
+    .search-input, 
+    .category-select {
+        height: 40px; 
+    }
+
+    .events-grid {
+        margin-top: 20px;
+    }
+    
+    .modal-content {
+        max-width: 90%;
+        width: 90%;
+        padding: 20px;
+    }
+}

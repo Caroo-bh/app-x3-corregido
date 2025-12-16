@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Gestor de Eventos</div>
+        <nav class="nav-links">
+            <a href="#" class="active-link" id="available-events-link">Eventos Disponibles</a>
+            <a href="#" id="mis-inscripciones-link" style="display: none;">Mis Inscripciones</a>
+            <button id="iniciar-sesion-btn" class="nav-button">Iniciar Sesión</button>
+            <span id="welcome-message" style="display: none;">Hola, caro</span>
+            <button id="cerrar-sesion-btn" class="nav-button" style="display: none;">Cerrar Sesión</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="main-title" id="view-title">Eventos Disponibles</h1>
+
+        <div id="available-events-view">
+            <div class="search-filter-bar">
+                <input type="text" placeholder="Buscar evento" class="search-input">
+                <select class="category-select">
+                    <option>Todas las categorías</option>
+                    <option>Conferencia</option>
+                    <option>Taller</option>
+                    <option>Festival</option>
+                    <option>Bienestar</option>
+                </select>
+                <button class="filter-button">Filtrar Eventos</button>
+            </div>
+
+            <div class="events-grid" id="available-events-grid">
+                <div class="event-card" data-event-id="1">
+                    <div class="card-image-container">
+                        <img src="imagenes/liderazgo.jpg" alt="Conferencia de Liderazgo Femenino" class="card-image">
+                    </div>
+                    <h3 class="card-title">Conferencia de Liderazgo Femenino</h3>
+                    <p class="card-details">Fecha: 20 de julio de 2025, 09:00</p>
+                    <p class="card-details">Ubicación: Oficinas del Centenario</p>
+                    <p class="card-details">Categoría: Conferencia</p>
+                    <div class="capacity available">Disponible (Cupo: 50/150)</div>
+                    <div class="card-actions">
+                        <button class="action-button details-button">Ver Detalles</button>
+                        <button class="action-button secondary-button login-action">Inscribirse</button>
+                    </div>
+                </div>
+
+                <div class="event-card" data-event-id="2">
+                    <div class="card-image-container">
+                        <img src="imagenes/programacion.jpeg" alt="Taller de Programación Creativa" class="card-image">
+                    </div>
+                    <h3 class="card-title">Taller de Programación Creativa</h3>
+                    <p class="card-details">Fecha: 1 de septiembre de 2025, 14:00</p>
+                    <p class="card-details">Ubicación: Campus Universitario</p>
+                    <p class="card-details">Categoría: Taller</p>
+                    <div class="capacity available">Disponible (Cupo: 40/50)</div>
+                    <div class="card-actions">
+                        <button class="action-button details-button">Ver Detalles</button>
+                        <button class="action-button secondary-button login-action">Inscribirse</button>
+                    </div>
+                </div>
+
+                <div class="event-card" data-event-id="3">
+                    <div class="card-image-container">
+                        <img src="imagenes/arte.jpg" alt="Festival de Arte y Diseño Floral" class="card-image">
+                    </div>
+                    <h3 class="card-title">Festival de Arte y Diseño Floral</h3>
+                    <p class="card-details">Fecha: 10 de agosto de 2025, 17:00</p>
+                    <p class="card-details">Ubicación: Plaza Central</p>
+                    <p class="card-details">Categoría: Festival</p>
+                    <div class="capacity available">Disponible (Cupo: 299/300)</div>
+                    <div class="card-actions">
+                        <button class="action-button details-button">Ver Detalles</button>
+                        <button class="action-button secondary-button login-action">Inscribirse</button>
+                    </div>
+                </div>
+
+                <div class="event-card" data-event-id="4">
+                    <div class="card-image-container">
+                        <img src="imagenes/yoga.png" alt="Retiro de Bienestar y Yoga" class="card-image">
+                    </div>
+                    <h3 class="card-title">Retiro de Bienestar y Yoga</h3>
+                    <p class="card-details">Fecha: 5 de octubre de 2025, 08:00</p>
+                    <p class="card-details">Ubicación: Parque Néstor Martos</p>
+                    <p class="card-details">Categoría: Bienestar</p>
+                    <div class="capacity available">Disponible (Cupo: 9/30)</div>
+                    <div class="card-actions">
+                        <button class="action-button details-button">Ver Detalles</button>
+                        <button class="action-button secondary-button login-action">Inscribirse</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="inscribed-events-view" style="display: none;">
+            <div class="events-grid" id="inscribed-events-grid">
+            </div>
+        </div>
+    </main>
+
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Iniciar Sesión</h2>
+            <form id="login-form">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit" class="modal-access-button">Acceder</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-overlay">
+        <div class="modal-content details-popup">
+            <span class="modal-close-details">&times;</span>
+
+            <h2 class="modal-title" id="detail-title"></h2>
+
+            <p><span class="detail-label">Fecha:</span> <span id="details-date"></span></p>
+            <p><span class="detail-label">Ubicación:</span> <span id="details-location"></span></p>
+            <p><span class="detail-label">Categoría:</span> <span id="details-category"></span></p>
+            <p><span class="detail-label">Capacidad:</span> <span id="detail-capacity"></span></p>
+            <p><span class="detail-label">Descripción:</span> <span id="detail-description"></span></p>
+
+            <div class="modal-actions">
+                <button class="modal-action-button" id="close-details-btn">Cerrar</button>
+                <button class="modal-action-button cancel-inscription-btn secondary-pink-button"
+                    id="cancel-details-btn">Cancelar Inscripción</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
